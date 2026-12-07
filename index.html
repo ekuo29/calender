@@ -35,26 +35,52 @@ h1{font:400 clamp(34px,6vw,52px)/1.05 "Coming Soon",cursive;margin:0;letter-spac
 
 <style>
 main{display:grid;place-items:center;padding:clamp(16px,3vw,32px) 12px 8px}
-.house{position:relative;width:min(560px,100%);padding:20% 4% 4.5%;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 .85 0 0 0 0 .85 0 0 0 .22 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"),var(--felt);filter:drop-shadow(0 10px 14px #0000002e)}
+.house{position:relative;width:min(640px,100%);aspect-ratio:1/1.15;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 .85 0 0 0 0 .85 0 0 0 .22 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"),var(--felt);filter:drop-shadow(0 10px 14px #0000002e)}
 .hook{position:absolute;left:50%;top:7.5%;width:8%;height:2.6%;transform:translateX(-50%);border-radius:99px;background:var(--wall);box-shadow:inset 0 2px 3px #0003}
-.grid{display:grid;width:100%;aspect-ratio:1.157/1;grid-template-columns:repeat(12,minmax(0,1fr));grid-template-rows:15fr 21fr 22fr 20fr;gap:2.2%}
-.door{position:relative;perspective:700px;border-radius:2px}
+.grid{position:absolute;inset:0}
+.door{position:absolute;perspective:900px;border-radius:2px}
 .inside{position:absolute;inset:0;background:var(--paper);box-shadow:inset 0 3px 8px #7a4a2a40;display:grid;place-items:center;text-align:center;color:#a3192d;font:700 clamp(15px,2.6vw,20px)/1.1 Caveat,cursive}
 .inside svg{width:28%;max-width:34px;display:block;margin:0 auto 2px}
 .leaf{position:absolute;inset:0;border:0;padding:0;margin:0;cursor:pointer;color:inherit;font:inherit;background:inherit;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 .85 0 0 0 0 .85 0 0 0 .2 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"),var(--felt);box-shadow:0 0 0 1.5px #00000026,inset 0 0 0 1px #ffffff12;transform-origin:0 50%;transition:transform .8s cubic-bezier(.25,.9,.3,1.05);-webkit-tap-highlight-color:transparent;display:block;backface-visibility:hidden}
 .leaf:focus-visible{outline:3px solid var(--accent);outline-offset:2px;z-index:2}
 .leaf::after{content:"";position:absolute;right:-1px;top:50%;width:9%;max-width:14px;aspect-ratio:1/2;transform:translateY(-50%);border-radius:99px 0 0 99px;background:var(--feltd);box-shadow:inset 2px 0 2px #0002}
-.stamp{position:absolute;left:7%;top:6%;font:clamp(9px,1.7vw,12px)/1 "Special Elite",monospace;color:#f8e3d8;opacity:.85;white-space:nowrap}
-.leaf svg{position:absolute;left:50%;top:56%;height:72%;max-width:84%;transform:translate(-50%,-50%);overflow:visible}
+.stamp{position:absolute;left:7%;top:6%;font:clamp(10px,1.9vw,14px)/1 "Special Elite",monospace;color:#f8e3d8;opacity:.85;white-space:nowrap}
+.leaf svg{position:absolute;left:50%;top:57%;height:66%;max-width:80%;transform:translate(-50%,-50%);overflow:visible}
+.snow{position:absolute;inset:0;overflow:hidden;pointer-events:none}
+.snow i{position:absolute;top:-6%;border-radius:50%;background:#fff;opacity:.85;animation:fall 5s linear infinite}
+@keyframes fall{0%{top:-6%;transform:translateX(0)}50%{transform:translateX(6px)}100%{top:104%;transform:translateX(-3px)}}
+.leaf svg [class^="m-"],.leaf svg .tw{transform-box:fill-box;transform-origin:50% 50%}
+.m-bob{animation:bob 2.4s ease-in-out infinite}@keyframes bob{50%{transform:translateY(-7%)}}
+.m-twirl{animation:twirl 3s ease-in-out infinite alternate}@keyframes twirl{from{transform:rotate(-12deg)}to{transform:rotate(12deg) scale(1.08)}}
+.m-sway,.m-dance,.m-squish,.m-breathe,.m-hop{transform-origin:50% 100%!important}
+.m-sway{animation:sway 2.8s ease-in-out infinite alternate}@keyframes sway{from{transform:rotate(-4deg)}to{transform:rotate(4deg)}}
+.m-squish{animation:squish 2.2s ease-in-out infinite}@keyframes squish{50%{transform:scale(1.06,.93)}}
+.m-steam{animation:steam 1.8s ease-in infinite;opacity:0}@keyframes steam{0%{opacity:0;transform:translateY(4px)}35%{opacity:1}100%{opacity:0;transform:translateY(-10px)}}
+.m-wag{transform-origin:0% 100%!important;animation:wag .9s ease-in-out infinite alternate}@keyframes wag{from{transform:rotate(-16deg)}to{transform:rotate(14deg)}}
+.m-breathe{animation:breathe 3s ease-in-out infinite}@keyframes breathe{50%{transform:scale(1.03)}}
+.m-wiggle{animation:wiggle 2.6s ease-in-out infinite}@keyframes wiggle{0%,60%,100%{transform:rotate(0)}70%{transform:rotate(-8deg)}80%{transform:rotate(7deg)}90%{transform:rotate(-4deg)}}
+.m-dance{animation:dance 1.2s ease-in-out infinite alternate}@keyframes dance{from{transform:rotate(-9deg)}to{transform:rotate(9deg) translateY(-4%)}}
+.m-spin{animation:spin 10s linear infinite}@keyframes spin{to{transform:rotate(360deg)}}
+.m-hop{animation:hop 2.4s ease-in-out infinite}@keyframes hop{0%,55%,100%{transform:none}65%{transform:scale(1.08,.9)}75%{transform:translateY(-14%) scale(.96,1.06)}88%{transform:scale(1.04,.96)}}
+.m-pulse{animation:pulse 2s ease-in-out infinite}@keyframes pulse{50%{transform:scale(1.1) rotate(-3deg)}}
+.tw{animation:tw 1.6s ease-in-out infinite alternate}@keyframes tw{from{opacity:.25;transform:scale(.6)}to{opacity:1;transform:scale(1.15)}}
 .o .leaf{transform:rotateY(-112deg);box-shadow:0 0 0 1.5px #00000026,6px 0 10px #0003}
-.u:not(.o) .leaf::after{background:var(--accent);animation:glow 1.6s ease-in-out infinite}
+.u:not(.o):not(.seen) .leaf::after{background:var(--accent);animation:glow 1.6s ease-in-out infinite}
 @keyframes glow{50%{box-shadow:0 0 10px 2px #ffe58a}}
 .shake .leaf{animation:shake .45s}
 @keyframes shake{20%{transform:rotateY(-8deg)}40%{transform:rotateY(4deg)}60%{transform:rotateY(-4deg)}80%{transform:rotateY(1deg)}}
-.d13{grid-area:1/4/2/7}.d14{grid-area:1/7/2/10}
-.d15{grid-area:2/1/3/4}.d16{grid-area:2/4/3/7}.d17{grid-area:2/7/3/10}.d18{grid-area:2/10/3/13}
-.d19{grid-area:3/1/4/6}.d20{grid-area:3/6/4/9}.d21{grid-area:3/9/4/13}
-.d22{grid-area:4/1/5/5}.d23{grid-area:4/5/5/10}.d24{grid-area:4/10/5/13}
+.d13{left:32%;top:12%;width:17.5%;height:17.5%}
+.d14{left:50.5%;top:15%;width:19.5%;height:14.5%}
+.d15{left:4.5%;top:31%;width:22%;height:21%}
+.d16{left:27.5%;top:31%;width:45.5%;height:13%}
+.d17{left:27.5%;top:45%;width:22.5%;height:18%}
+.d18{left:74%;top:31%;width:21.5%;height:26%}
+.d19{left:4.5%;top:53%;width:22%;height:23%}
+.d20{left:51%;top:45%;width:22%;height:30%}
+.d21{left:27.5%;top:64%;width:22.5%;height:31.5%}
+.d22{left:4.5%;top:77%;width:22%;height:18.5%}
+.d23{left:74%;top:58%;width:21.5%;height:17%}
+.d24{left:51%;top:76%;width:44.5%;height:19.5%}
 .count{text-align:center;margin:clamp(22px,4vw,40px) 16px 6px;font-size:clamp(18px,2.6vw,23px);color:var(--mute)}
 .count b{font-weight:400;color:var(--ink);font-variant-numeric:tabular-nums;white-space:nowrap}
 .hint{text-align:center;margin:0 16px 40px;font:14px/1.4 system-ui,sans-serif;color:var(--mute)}
@@ -68,7 +94,7 @@ main{display:grid;place-items:center;padding:clamp(16px,3vw,32px) 12px 8px}
   </div>
 </main>
 <p class="count" id="count">&nbsp;</p>
-<p class="hint">One door opens each day at midnight, your time. Tap an open door to close it.</p>
+<p class="hint">One door opens each day at midnight, your time.</p>
 <div class="toast" id="toast" role="status"></div>
 
 <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&display=swap" rel="stylesheet">
@@ -134,23 +160,28 @@ const COVER = {
   gift: `<path d="M50 30c-16-18-30 0-9 0M50 30c16-18 30 0 9 0" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round"/><rect x="16" y="44" width="68" height="48" rx="3"/><rect x="10" y="30" width="80" height="16" rx="3"/><rect x="45" y="30" width="10" height="62" fill="#c62b2e"/>`
 };
 const CARDS = JSON.parse(new TextDecoder().decode(Uint8Array.from(atob('eyIxMyI6IHsiYmciOiAiI2Y4ZjRlYSIsICJpbmsiOiAiIzJiMjYyMiIsICJpY29uIjogImJlbGwiLCAidGl0bGUiOiAiSGVsbG8sIHdlbGNvbWUgdG8gdGhlIDIwMjYgY291bnRkb3duIGNhbGVuZGFyLiIsICJub3RlIjogIkkgYmVsaWV2ZSB0aGlzIG1pZ2h0IGJlIHlvdXIgZmlyc3QtZXZlciBjb3VudGRvd24gY2FsZW5kYXIuIEkgdHJpZWQgdG8gbWFrZSAxMiBkaWZmZXJlbnQgcGllY2VzIG9mIGNvbnRlbnQgYW5kIGkgaG9wZSB5b3UgbGlrZSBpdCBoZWhlaGVoZSA6KSlcblxuMTIgZG9vcnMsIDEyIGRheXMsIGFsbCBvZiB1cy4gTm8gcGVla2luZyBhaGVhZCAoSSdsbCBrbm93KS4ifSwgIjE0IjogeyJiZyI6ICIjZDJlMWVmIiwgImluayI6ICIjMmIyNjIyIiwgImljb24iOiAiaGVhcnQiLCAidGl0bGUiOiAiQ3VycmVudCBtb29kOiIsICJub3RlIjogIk1pc3NpbmcgeW91LiAxMDAlLlxuQmF0dGVyeSBsb3cuIn0sICIxNSI6IHsiYmciOiAiI2RjZDNlOCIsICJpbmsiOiAiIzJiMjYyMiIsICJpY29uIjogImNhdCIsICJ0aXRsZSI6ICJDT1VQT046IEdvb2QgZm9yIG9uZSBmb3JnaXZlbmVzcy4gQW55IHJlYXNvbi4iLCAibm90ZSI6ICJIYW5kIHRoaXMgb3ZlciBhbmRcbmFsbCBpcyBmb3JnaXZlbi5cbkV2ZW4gdGhlIHRoaW5nXG55b3UgYXJlIHRoaW5raW5nIG9mLiDwn5icIn0sICIxNiI6IHsiYmciOiAiI2NmZTVkYSIsICJpbmsiOiAiIzJiMjYyMiIsICJpY29uIjogImhlYXJ0IiwgInRpdGxlIjogIlJlbWluZGVyOiIsICJub3RlIjogIllvdSd2ZSBnb3QgdGhpcy5cbkknbSB2ZXJ5IHByb3VkIG9mIHlvdS4ifSwgIjE3IjogeyJiZyI6ICIjZjVkNmMyIiwgImluayI6ICIjMmIyNjIyIiwgImljb24iOiAiYm93IiwgInRpdGxlIjogIkd1ZXNzIHRoZSBzZW50ZW5jZSBJIGtlZXAgaW4gbXkgaGVhcnQiLCAibm90ZSI6ICLigJxJIGtub3cgeW91IHdpbGwgbm90IGZlZWwgY29tZm9ydGFibGUgc3RheWluZyB0aGVyZSwgc28gSSB3aWxsIG5vdCBwdXQgeW91IGluIHRoYXQgc2l0dWF0aW9uLuKAnVxu4pi677iPIn0sICIxOCI6IHsiYmciOiAiI2M5ZDdkYSIsICJpbmsiOiAiIzJiMjYyMiIsICJpY29uIjogIndyZWF0aCIsICJ0aXRsZSI6ICJXaGljaCB5b3UgZG8gSSBmYWxsIGZvciBldmVyeSBzaW5nbGUgdGltZT8iLCAibm90ZSI6ICJTcG9ydHkgeW91LCBzbWFydCB5b3UsIGFuZCB0aGUgeW91IHdobyB0cmVhdHMgbWUgbGlrZSBhIFBSSU5DRVNTICggSSBhbSApLlxu8J+RuPCfj7vwn5Gn8J+PuyJ9LCAiMTkiOiB7InNsaXAiOiB0cnVlLCAibm90ZSI6ICJOYW1lIG9uZSB0aGluZyB5b3Ugd2FudCB0byBkbyB3aXRoIG1lIGluIDIwMjcifSwgIjIwIjogeyJiZyI6ICIjZGNkM2U4IiwgImluayI6ICIjMmIyNjIyIiwgImljb24iOiAiaG91c2UiLCAidGl0bGUiOiAiT3VyIHJlbGF0aW9uc2hpcCwgaW4gb25lIHdvcmQ6IiwgIm5vdGUiOiAiWW91ciBvbmUgd29yZCwgcGx1cyBhIHNob3J0IGxpbmUgb24gd2h5In0sICIyMSI6IHsiYmciOiAiI2QyZTFlZiIsICJpbmsiOiAiIzJiMjYyMiIsICJpY29uIjogIm1pdHRlbiIsICJ0aXRsZSI6ICJJZiB3ZSBjb3VsZCByZXBsYXkgb25lIGRheSwgd2hpY2g/IiwgIm5vdGUiOiAiVGhlIGRheSB3ZSB3ZW50IHRvIHdhdGNoIG9keXNzZXkgKGdvb2QgZm9vZCwgZ29vZCB0aW1lLCBteSBnb29kIG91dGZpdCksIGhvdyBhYm91dCB5b3U/In0sICIyMiI6IHsic2xpcCI6IHRydWUsICJub3RlIjogIlBpY2sgdGhlIHJlc3RhdXJhbnQgZm9yIG91ciBuZXh0IGRhdGUuIFlvdSBoYXZlIDEgaG91ci4gaGVoZWhlaGUifSwgIjIzIjogeyJiZyI6ICIjY2ZlNWRhIiwgImluayI6ICIjMmIyNjIyIiwgImljb24iOiAiY2FuZGxlIiwgInRpdGxlIjogIkJlZm9yZSB0aGUgbGFzdCBkb29yLCB0ZWxsIG1lIG9uZSB0aGluZy4iLCAibm90ZSI6ICJ3aGljaCBvZiBteSBoYWJpdHMgZG8geW91IHNlY3JldGx5IGxvdmU/In0sICIyNCI6IHsiYmciOiAiI2Y1ZDZjMiIsICJpbmsiOiAiIzJiMjYyMiIsICJpY29uIjogImhlYXJ0IiwgInRpdGxlIjogIldoYXQgY29tZXMgYWZ0ZXIgZG9vciAxMj8iLCAibm90ZSI6ICJNb3JlIGRhdGVzLCBtb3JlIHRyaXBzLCBhbmQgbW9yZSB1cy4gQ2FuJ3Qgd2FpdC5cbkkgbG92ZSB5b3UifX0='), ch => ch.charCodeAt(0))));
-const W = '#fff', dots = (pts, c) => pts.map(([x, y, r]) => `<circle cx="${x}" cy="${y}" r="${r || 1.6}" fill="${c || W}"/>`).join('');
-const spark = (x, y, s) => `<path d="M${x} ${y - s}L${x + s * .3} ${y - s * .3}L${x + s} ${y}L${x + s * .3} ${y + s * .3}L${x} ${y + s}L${x - s * .3} ${y + s * .3}L${x - s} ${y}L${x - s * .3} ${y - s * .3}Z" fill="#fff"/>`;
+const W = '#fff', dots = (pts, c, cls) => pts.map(([x, y, r], i) => `<circle${cls ? ` class="${cls}" style="animation-delay:${(i * .55).toFixed(2)}s"` : ''} cx="${x}" cy="${y}" r="${r || 1.6}" fill="${c || W}"/>`).join('');
+const spark = (x, y, s, dl = 0) => `<path class="tw" style="animation-delay:${dl}s" d="M${x} ${y - s}L${x + s * .3} ${y - s * .3}L${x + s} ${y}L${x + s * .3} ${y + s * .3}L${x} ${y + s}L${x - s * .3} ${y + s * .3}L${x - s} ${y}L${x - s * .3} ${y - s * .3}Z" fill="#fff"/>`;
 const flake = Array.from({length: 6}, (_, a) => `<g transform="rotate(${a * 60} 50 50)"><path d="M50 50V14M50 24l-8-8M50 24l8-8M50 36l-7-6M50 36l7-6"/></g>`).join('');
 const ICONS = {
-  13: `<text x="50" y="74" text-anchor="middle" font-family="Fredoka,sans-serif" font-weight="600" font-size="64" fill="#f6d33c" stroke="#d9a516" stroke-width="1.2">13</text>${dots([[12, 28], [90, 20], [86, 70, 1.2], [8, 82, 1.2]])}`,
-  14: `<path d="M50 10 61 37 90 39 68 58 75 87 50 71 25 87 32 58 10 39 39 37Z" fill="#3f9b4c"/><path d="M50 30 55 43 69 44 58 53 62 67 50 59 38 67 42 53 31 44 45 43Z" fill="none" stroke="#bfe3b5" stroke-width="2"/>`,
-  15: `<path d="M50 14 70 42H60L77 64H63L82 86H18L37 64H23L40 42H30Z" fill="#3a9447"/><rect x="45" y="86" width="10" height="9" fill="#8a5a2b"/><path d="M50 4l3 6 6 1-5 4 1 6-5-3-5 3 1-6-5-4 6-1z" fill="#f6d33c"/><path d="M38 44q12 8 24 0M30 66q20 10 40 0" fill="none" stroke="#f6e7a5" stroke-width="2" stroke-dasharray="3 4"/>${dots([[44, 54, 2.2], [58, 74, 2.2], [36, 78, 2.2]], '#f6d33c')}`,
-  16: `<path d="M38 26q-6-7 0-14M50 22q-6-7 0-14M62 26q-6-7 0-14" fill="none" stroke="#fbf3e4" stroke-width="3" stroke-linecap="round"/><path d="M14 76Q16 34 50 32Q84 34 86 76Q50 86 14 76Z" fill="#fbf3e4"/><path d="M40 42q10-9 20 0" fill="none" stroke="#e2cfac" stroke-width="2.5" stroke-linecap="round"/><circle cx="41" cy="60" r="2.6" fill="#3b1a12"/><circle cx="59" cy="60" r="2.6" fill="#3b1a12"/><path d="M46 66q4 4 8 0" fill="none" stroke="#3b1a12" stroke-width="2" stroke-linecap="round"/><circle cx="33" cy="66" r="4" fill="#f4a3a8"/><circle cx="67" cy="66" r="4" fill="#f4a3a8"/>`,
-  17: `<path d="M34 30q-5-6 0-12q5-6 0-12M46 30q-5-6 0-12q5-6 0-12M58 30q-5-6 0-12q5-6 0-12" fill="none" stroke="#b9d0ee" stroke-width="3" stroke-linecap="round"/><path d="M66 48h6a11 11 0 0 1 0 22h-6" fill="none" stroke="#8fb1dc" stroke-width="7"/><rect x="22" y="38" width="46" height="48" rx="9" fill="#8fb1dc"/><path d="M45 56c-4-6-13-2-9 6l9 9 9-9c4-8-5-12-9-6z" fill="#fff"/>`,
-  18: `<path d="M64 82q22 2 16-20" fill="none" stroke="#ec8a3a" stroke-width="7" stroke-linecap="round"/><ellipse cx="46" cy="70" rx="20" ry="19" fill="#ec8a3a"/><path d="M32 38l1-20 12 11zM60 38l-1-20-12 11z" fill="#ec8a3a"/><circle cx="46" cy="42" r="15" fill="#ec8a3a"/><path d="M38 42q3 3 6 0M48 42q3 3 6 0M43 49q3 2 6 0" fill="none" stroke="#7a3d10" stroke-width="2" stroke-linecap="round"/><path d="M40 70v14M52 70v14" stroke="#fff" stroke-width="1.6" opacity=".7"/>`,
-  19: `<path d="M50 46C30 18 6 32 16 50 25 64 44 55 50 46ZM50 46C70 18 94 32 84 50 75 64 56 55 50 46Z" fill="#5b8fd6"/><path d="M50 46C36 30 22 34 22 44M50 46C64 30 78 34 78 44" fill="none" stroke="#dbe7f7" stroke-width="2"/><path d="M46 52 32 86l9-4 6 9 3-37ZM54 52l14 34-9-4-6 9-3-37Z" fill="#4f80c6"/><circle cx="50" cy="47" r="7" fill="#4f80c6"/>${spark(86, 22, 4)}${spark(14, 84, 3)}`,
-  20: `<g fill="#e08a3c"><circle cx="50" cy="26" r="13"/><rect x="36" y="38" width="28" height="32" rx="12"/><rect x="18" y="42" width="64" height="12" rx="6"/><path d="M40 62 32 86a6 6 0 0 0 11 3L50 72l7 17a6 6 0 0 0 11-3L60 62Z"/></g><g fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"><path d="M45 31q5 4 10 0M23 45q2 3 0 6M77 45q-2 3 0 6M35 80q3 1 5 4M65 80q-3 1-5 4"/></g>${dots([[45, 23, 2], [55, 23, 2], [50, 48, 2.4], [50, 58, 2.4]], '#fff')}`,
-  21: `<g stroke="#fff" stroke-width="4.5" stroke-linecap="round" fill="none">${flake}</g>${spark(90, 12, 4)}${spark(10, 74, 4)}`,
-  22: `<circle cx="50" cy="70" r="19" fill="#f0a6c3"/><circle cx="50" cy="40" r="13" fill="#f0a6c3"/><rect x="40" y="16" width="20" height="13" fill="#e58db0"/><rect x="35" y="28" width="30" height="4" rx="2" fill="#e58db0"/><path d="M33 60 16 50M67 60l17-10" stroke="#8a5a2b" stroke-width="3" stroke-linecap="round"/>${dots([[45, 39, 2], [55, 39, 2], [50, 64, 2.2], [50, 74, 2.2]], '#a2456b')}<g stroke="#fff" stroke-width="2" stroke-linecap="round"><path d="M10 26v10M5 31h10M88 34v10M83 39h10M12 76v8M8 80h8M88 78v8M84 82h8"/></g>`,
-  23: `<path d="M50 36c-14-16-26 0-8 0M50 36c14-16 26 0 8 0" fill="none" stroke="#c9e3a5" stroke-width="4" stroke-linecap="round"/><rect x="24" y="46" width="52" height="40" fill="#79a64a"/><rect x="20" y="36" width="60" height="12" fill="#8cb858"/><rect x="46" y="36" width="8" height="50" fill="#c9e3a5"/>${dots([[10, 20], [88, 14], [92, 50, 1.2], [6, 60, 1.2], [84, 86]])}`,
-  24: `<text x="50" y="74" text-anchor="middle" font-family="Caveat,cursive" font-weight="700" font-size="70" fill="#4f8de0">24</text>${dots([[14, 20], [86, 16], [90, 80, 1.2], [10, 86, 1.2], [70, 92]])}`
+  13: `<g class="m-bob"><text x="50" y="74" text-anchor="middle" font-family="Fredoka,sans-serif" font-weight="600" font-size="64" fill="#f6d33c" stroke="#d9a516" stroke-width="1.2">13</text></g>`,
+  14: `<g class="m-twirl"><path d="M50 10 61 37 90 39 68 58 75 87 50 71 25 87 32 58 10 39 39 37Z" fill="#3f9b4c"/><path d="M50 30 55 43 69 44 58 53 62 67 50 59 38 67 42 53 31 44 45 43Z" fill="none" stroke="#bfe3b5" stroke-width="2"/></g>`,
+  15: `<g class="m-sway"><path d="M50 14 70 42H60L77 64H63L82 86H18L37 64H23L40 42H30Z" fill="#3a9447"/><rect x="45" y="86" width="10" height="9" fill="#8a5a2b"/><path class="tw" d="M50 4l3 6 6 1-5 4 1 6-5-3-5 3 1-6-5-4 6-1z" fill="#f6d33c"/><path d="M38 44q12 8 24 0M30 66q20 10 40 0" fill="none" stroke="#f6e7a5" stroke-width="2" stroke-dasharray="3 4"/>${dots([[44, 54, 2.2], [58, 74, 2.2], [36, 78, 2.2]], '#f6d33c', 'tw')}</g>`,
+  16: `<g class="m-squish"><path class="m-steam" style="animation-delay:0s" d="M38 26q-6-7 0-14" fill="none" stroke="#fbf3e4" stroke-width="3" stroke-linecap="round"/><path class="m-steam" style="animation-delay:0.6s" d="M50 22q-6-7 0-14" fill="none" stroke="#fbf3e4" stroke-width="3" stroke-linecap="round"/><path class="m-steam" style="animation-delay:1.2s" d="M62 26q-6-7 0-14" fill="none" stroke="#fbf3e4" stroke-width="3" stroke-linecap="round"/><path d="M14 76Q16 34 50 32Q84 34 86 76Q50 86 14 76Z" fill="#fbf3e4"/><path d="M40 42q10-9 20 0" fill="none" stroke="#e2cfac" stroke-width="2.5" stroke-linecap="round"/><circle cx="41" cy="60" r="2.6" fill="#3b1a12"/><circle cx="59" cy="60" r="2.6" fill="#3b1a12"/><path d="M46 66q4 4 8 0" fill="none" stroke="#3b1a12" stroke-width="2" stroke-linecap="round"/><circle cx="33" cy="66" r="4" fill="#f4a3a8"/><circle cx="67" cy="66" r="4" fill="#f4a3a8"/></g>`,
+  17: `<path class="m-steam" style="animation-delay:0s" d="M34 30q-5-6 0-12q5-6 0-12" fill="none" stroke="#b9d0ee" stroke-width="3" stroke-linecap="round"/><path class="m-steam" style="animation-delay:0.6s" d="M46 30q-5-6 0-12q5-6 0-12" fill="none" stroke="#b9d0ee" stroke-width="3" stroke-linecap="round"/><path class="m-steam" style="animation-delay:1.2s" d="M58 30q-5-6 0-12q5-6 0-12" fill="none" stroke="#b9d0ee" stroke-width="3" stroke-linecap="round"/><g class="m-bob"><path d="M66 48h6a11 11 0 0 1 0 22h-6" fill="none" stroke="#8fb1dc" stroke-width="7"/><rect x="22" y="38" width="46" height="48" rx="9" fill="#8fb1dc"/><path d="M45 56c-4-6-13-2-9 6l9 9 9-9c4-8-5-12-9-6z" fill="#fff"/></g>`,
+  18: `<g class="m-breathe"><path class="m-wag" d="M64 82q22 2 16-20" fill="none" stroke="#ec8a3a" stroke-width="7" stroke-linecap="round"/><ellipse cx="46" cy="70" rx="20" ry="19" fill="#ec8a3a"/><path d="M32 38l1-20 12 11zM60 38l-1-20-12 11z" fill="#ec8a3a"/><circle cx="46" cy="42" r="15" fill="#ec8a3a"/><path d="M38 42q3 3 6 0M48 42q3 3 6 0M43 49q3 2 6 0" fill="none" stroke="#7a3d10" stroke-width="2" stroke-linecap="round"/><path d="M40 70v14M52 70v14" stroke="#fff" stroke-width="1.6" opacity=".7"/></g>`,
+  19: `<g class="m-wiggle"><path d="M50 46C30 18 6 32 16 50 25 64 44 55 50 46ZM50 46C70 18 94 32 84 50 75 64 56 55 50 46Z" fill="#5b8fd6"/><path d="M50 46C36 30 22 34 22 44M50 46C64 30 78 34 78 44" fill="none" stroke="#dbe7f7" stroke-width="2"/><path d="M46 52 32 86l9-4 6 9 3-37ZM54 52l14 34-9-4-6 9-3-37Z" fill="#4f80c6"/><circle cx="50" cy="47" r="7" fill="#4f80c6"/>${spark(86, 22, 4)}${spark(14, 84, 3, .9)}</g>`,
+  20: `<g class="m-dance"><g fill="#e08a3c"><circle cx="50" cy="26" r="13"/><rect x="36" y="38" width="28" height="32" rx="12"/><rect x="18" y="42" width="64" height="12" rx="6"/><path d="M40 62 32 86a6 6 0 0 0 11 3L50 72l7 17a6 6 0 0 0 11-3L60 62Z"/></g><g fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"><path d="M45 31q5 4 10 0M23 45q2 3 0 6M77 45q-2 3 0 6M35 80q3 1 5 4M65 80q-3 1-5 4"/></g>${dots([[45, 23, 2], [55, 23, 2], [50, 48, 2.4], [50, 58, 2.4]], '#fff')}</g>`,
+  21: `<g class="m-spin" stroke="#fff" stroke-width="4.5" stroke-linecap="round" fill="none">${flake}</g>${spark(90, 12, 4)}${spark(10, 74, 4, .9)}`,
+  22: `<g class="m-bob"><circle cx="50" cy="70" r="19" fill="#f0a6c3"/><circle cx="50" cy="40" r="13" fill="#f0a6c3"/><rect x="40" y="16" width="20" height="13" fill="#e58db0"/><rect x="35" y="28" width="30" height="4" rx="2" fill="#e58db0"/><path d="M33 60 16 50M67 60l17-10" stroke="#8a5a2b" stroke-width="3" stroke-linecap="round"/>${dots([[45, 39, 2], [55, 39, 2], [50, 64, 2.2], [50, 74, 2.2]], '#a2456b')}<g class="tw" stroke="#fff" stroke-width="2" stroke-linecap="round"><path d="M10 26v10M5 31h10M88 34v10M83 39h10M12 76v8M8 80h8M88 78v8M84 82h8"/></g></g>`,
+  23: `<g class="m-hop"><path d="M50 36c-14-16-26 0-8 0M50 36c14-16 26 0 8 0" fill="none" stroke="#c9e3a5" stroke-width="4" stroke-linecap="round"/><rect x="24" y="46" width="52" height="40" fill="#79a64a"/><rect x="20" y="36" width="60" height="12" fill="#8cb858"/><rect x="46" y="36" width="8" height="50" fill="#c9e3a5"/></g>`,
+  24: `<g class="m-pulse"><text x="50" y="74" text-anchor="middle" font-family="Caveat,cursive" font-weight="700" font-size="70" fill="#4f8de0">24</text></g>`
 };
+const SNOW = [13, 19, 21, 22, 23, 24];
+const snow = d => '<span class="snow" aria-hidden="true">' + Array.from({length: 9}, (_, i) => {
+  const x = (d * 37 + i * 41) % 96 + 2, sz = 2 + (d + i * 3) % 3, t = 4 + (d * 7 + i * 5) % 5, dl = ((d + i * 13) % 9) * .7;
+  return `<i style="left:${x}%;width:${sz}px;height:${sz}px;animation-duration:${t}s;animation-delay:-${dl.toFixed(1)}s"></i>`;
+}).join('') + '</span>';
 const HEART = `<svg viewBox="0 0 24 22"><path d="M12 21 2.5 11.5C-1 8 1.5 1 7 1c2.3 0 4 1.5 5 3 1-1.5 2.7-3 5-3 5.5 0 8 7 4.5 10.5Z" fill="#c62b2e"/></svg>`;
 
 const $ = id => document.getElementById(id);
@@ -166,11 +197,11 @@ const pad = n => String(n).padStart(2, '0');
 function render() {
   unlockedKey = DAYS.map(isOpen).join();
   grid.innerHTML = DAYS.map(d => {
-    const u = isOpen(d), o = opened.includes(d) && u;
+    const u = isOpen(d), o = false, seen = opened.includes(d) && u;
     const state = u ? (o ? 'opened' : 'ready to open') : 'locked';
-    return `<div class="door d${d}${u ? ' u' : ''}${o ? ' o' : ''}" data-d="${d}">
+    return `<div class="door d${d}${u ? ' u' : ''}${o ? ' o' : ''}${seen ? ' seen' : ''}" data-d="${d}">
       <div class="inside">${HEART}<span>Dec ${d}</span></div>
-      <button class="leaf" aria-label="December ${d}, ${state}"><span class="stamp">DEC ${d}</span><svg viewBox="0 0 100 100" aria-hidden="true">${ICONS[d]}</svg></button></div>`;
+      <button class="leaf" aria-label="December ${d}, ${state}">${SNOW.includes(d) ? snow(d) : ''}<span class="stamp">DEC ${d}</span><svg viewBox="0 0 100 100" aria-hidden="true">${ICONS[d]}</svg></button></div>`;
   }).join('');
 }
 
@@ -221,7 +252,12 @@ function show(d) {
   ov.classList.add('on'); fl.focus();
 }
 $('flip').addEventListener('click', () => $('flip').classList.toggle('back'));
-function hide() { ov.classList.remove('on'); const b = grid.querySelector(`.d${cur} .leaf`); if (b) b.focus(); cur = null; }
+function hide() {
+  ov.classList.remove('on');
+  const b = grid.querySelector(`.d${cur} .leaf`);
+  setTimeout(() => grid.querySelectorAll('.door.o').forEach(el => el.classList.remove('o')), 150);
+  if (b) b.focus(); cur = null;
+}
 function step(k) { const open = DAYS.filter(isOpen), i = open.indexOf(cur) + k; if (open[i]) show(open[i]); }
 
 grid.addEventListener('click', e => {
@@ -234,12 +270,11 @@ grid.addEventListener('click', e => {
   }
   if (door.classList.contains('o')) {
     door.classList.remove('o');
-    opened = opened.filter(x => x !== d); save();
-    door.querySelector('.leaf').setAttribute('aria-label', `December ${d}, ready to open`);
+    door.querySelector('.leaf').setAttribute('aria-label', `December ${d}, opened before`);
     return;
   }
   if (!opened.includes(d)) { opened.push(d); save(); }
-  door.classList.add('o');
+  door.classList.add('o', 'seen');
   door.querySelector('.leaf').setAttribute('aria-label', `December ${d}, opened`);
   setTimeout(() => show(d), 750);
 });
