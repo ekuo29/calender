@@ -68,7 +68,7 @@ main{display:grid;place-items:center;padding:clamp(16px,3vw,32px) 12px 8px}
   </div>
 </main>
 <p class="count" id="count">&nbsp;</p>
-<p class="hint">One door opens each day at midnight, your time.</p>
+<p class="hint">One door opens each day at midnight, your time. Tap an open door to close it.</p>
 <div class="toast" id="toast" role="status"></div>
 
 <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&display=swap" rel="stylesheet">
@@ -232,7 +232,12 @@ grid.addEventListener('click', e => {
     toast('Patience, Mantou! This door opens on Dec ' + d + '.');
     return;
   }
-  if (door.classList.contains('o')) { show(d); return; }
+  if (door.classList.contains('o')) {
+    door.classList.remove('o');
+    opened = opened.filter(x => x !== d); save();
+    door.querySelector('.leaf').setAttribute('aria-label', `December ${d}, ready to open`);
+    return;
+  }
   if (!opened.includes(d)) { opened.push(d); save(); }
   door.classList.add('o');
   door.querySelector('.leaf').setAttribute('aria-label', `December ${d}, opened`);
