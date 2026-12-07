@@ -15,12 +15,15 @@
 :root{color-scheme:dark;--wall:#1d2a44;--ink:#fbf3e4;--mute:#b9c4da;--felt:#c62b2e;--feltd:#a92225;--paper:#fbf4e8;--accent:#f6d33c}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 50% 0,#2c3d61 0,var(--wall) 60%,#141d31 100%) fixed;color:var(--ink);font:16px/1.55 "Coming Soon",system-ui,sans-serif;overflow-x:clip}
-body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background-image:radial-gradient(circle at 20% 30%,#ffffffb0 0 1.6px,transparent 2.2px),radial-gradient(circle at 70% 60%,#ffffff70 0 1.1px,transparent 1.6px),radial-gradient(circle at 45% 80%,#ffffff90 0 2.2px,transparent 2.8px);background-size:140px 140px,90px 90px,230px 230px;animation:skysnow 40s linear infinite}
-@keyframes skysnow{to{background-position:140px 560px,-90px 360px,0 460px}}
+.sky{position:fixed;inset:0;z-index:-1;pointer-events:none;overflow:hidden}
+.sky i{position:absolute;top:-4vh;border-radius:50%;background:#fff;will-change:transform;animation:skyfall linear infinite}
+@keyframes skyfall{0%{transform:translate3d(0,0,0)}25%{transform:translate3d(var(--dx),28vh,0)}50%{transform:translate3d(0,56vh,0)}75%{transform:translate3d(calc(var(--dx) * -1),84vh,0)}100%{transform:translate3d(0,112vh,0)}}
+.from .me{color:#f7a8c8}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
+<div class="sky" id="sky" aria-hidden="true"></div>
 
 <style>
 header{text-align:center;padding:clamp(28px,5vw,48px) 16px 8px}
@@ -31,7 +34,7 @@ h1{font:400 clamp(34px,6vw,52px)/1.05 "Coming Soon",cursive;margin:0;letter-spac
 </style>
 <header>
   <h1>For Johnn Mantou</h1>
-  <p class="from">from Eileen Kuo</p>
+  <p class="from">from <span class="me">Eileen Kuo</span></p>
   <p class="pv">Preview mode: every door is unlocked so you can read the notes. Share the link <strong>without</strong> #preview at the end, and Johnn's doors will open one day at a time.</p>
 </header>
 
@@ -291,6 +294,19 @@ document.addEventListener('keydown', e => {
   else if (e.key === 'ArrowRight') step(1);
 });
 
+function makeSky() {
+  const sky = $('sky'), still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const n = Math.round(Math.min(90, Math.max(35, innerWidth / 14)));
+  let h = '';
+  for (let i = 0; i < n; i++) {
+    const depth = Math.random(), size = (1.5 + depth * 3.5).toFixed(1), dur = (26 - depth * 14 + Math.random() * 6).toFixed(1);
+    const dx = ((Math.random() * 2 - 1) * (10 + depth * 30)).toFixed(0), op = (0.35 + depth * 0.55).toFixed(2), blur = depth > .8 ? 'filter:blur(1px);' : '';
+    const pos = still ? `top:${(Math.random() * 100).toFixed(1)}vh;animation:none;` : `animation-duration:${dur}s;animation-delay:-${(Math.random() * dur).toFixed(1)}s;`;
+    h += `<i style="left:${(Math.random() * 100).toFixed(2)}vw;width:${size}px;height:${size}px;opacity:${op};--dx:${dx}px;${blur}${pos}"></i>`;
+  }
+  sky.innerHTML = h;
+}
+makeSky();
 function route() { preview = location.hash === '#preview'; document.body.classList.toggle('preview', preview); render(); tick(); }
 window.addEventListener('hashchange', route);
 route();
